@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Tracker — Status Filter</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1 class="app-title">Task tracker</h1>
+        <p class="app-subtitle">
+          Filter tasks by status. Keyboard friendly, no accounts, no search.
+        </p>
+      </header>
+
+      <section class="ds-card" aria-label="Add task">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="ds-field">
+            <label class="ds-label" for="task-title-input">Task title</label>
+            <input
+              id="task-title-input"
+              class="ds-input"
+              type="text"
+              name="title"
+              placeholder="e.g. Review status filter spec"
+              autocomplete="off"
+              aria-describedby="task-form-error"
+            />
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-label" for="task-due-input">Due date (optional)</label>
+            <input
+              id="task-due-input"
+              class="ds-input"
+              type="date"
+              name="dueDate"
+            />
+          </div>
+
+          <button type="submit" class="ds-btn ds-btn-primary">Add task</button>
+        </form>
+        <p id="task-form-error" class="ds-error" role="alert" hidden></p>
+      </section>
+
+      <section class="ds-card" aria-label="Task list">
+        <div class="toolbar">
+          <div
+            id="filter-group"
+            class="ds-filter-group"
+            role="group"
+            aria-label="Filter tasks by status"
+          ></div>
+          <p id="toolbar-meta" class="toolbar-meta" aria-live="polite"></p>
+        </div>
+
+        <div id="task-list-region"></div>
+      </section>
+    </main>
+
+    <div
+      id="toast-region"
+      class="ds-toast-region"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
